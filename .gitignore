@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary test files and generated exports
+final_test.csv
+final_test.log
+partial_test.log
+LOGSYRA_Normalized_Logs*.json
+
+# Upload storage
+uploads/
+temp/
+
+# Editor and system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Backend temporary test files
+backend/final_test.json
+backend/processor_test.log
+backend/sample.log
+backend/security_test*.txt
+
+# Local development utilities
+backend/inspect_uploads.py
