@@ -1,23 +1,38 @@
+from contextlib import asynccontextmanager
+
+from app.database import init_db
 from app.routes import upload, events, stats, integrity, history
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Initialize SQLite tables whenever the backend starts
+    init_db()
+    print("LOGSYRA database initialization completed!")
+
+    yield
+
+
 app = FastAPI(
     title="LOGSYRA API",
     description="Universal Log Pre-processing Framework",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:5173",
-    "https://logsyra.vercel.app",
-],
+        "http://localhost:5173",
+        "https://logsyra.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 app.include_router(upload.router, prefix="/api", tags=["Upload"])
 app.include_router(events.router, prefix="/api", tags=["Events"])
 app.include_router(stats.router, prefix="/api", tags=["Statistics"])
