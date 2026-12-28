@@ -1,5 +1,4 @@
 from contextlib import asynccontextmanager
-
 from app.database import init_db
 from app.routes import upload, events, stats, integrity, history
 from fastapi import FastAPI
