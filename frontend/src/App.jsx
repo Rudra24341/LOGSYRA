@@ -287,7 +287,7 @@ function App() {
   const downloadUniversalJSON = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/events/export"
+        `${API_BASE_URL}/api/events/export`
       );
 
       if (!response.ok) {
@@ -344,7 +344,7 @@ function App() {
       setReprocessMessage("");
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/history/${uploadId}/reprocess`,
+        `${API_BASE_URL}/api/history/${uploadId}/reprocess`,
         {
           method: "POST",
         }
@@ -443,7 +443,7 @@ function App() {
       setDeleteMessage("");
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/history/${uploadId}`,
+        `${API_BASE_URL}/api/history/${uploadId}`,
         {
           method: "DELETE",
         }
@@ -473,7 +473,7 @@ function App() {
       const statsData = await getStats();
       setStats(statsData);
 
-      // Clear selected records that may belong to deleted data
+      // Clear selected records
       setSelectedNormalizationRecord(null);
       setSelectedIntegrityRecord(null);
 
