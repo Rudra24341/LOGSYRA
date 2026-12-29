@@ -1,6 +1,8 @@
-const API_BASE_URL =
+
+export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
+// Check backend health
 export async function checkBackendHealth() {
   try {
     const response = await fetch(`${API_BASE_URL}/api/health`);
@@ -15,6 +17,8 @@ export async function checkBackendHealth() {
     throw error;
   }
 }
+
+// Get processed events
 export async function getEvents() {
   const response = await fetch(`${API_BASE_URL}/api/events`);
 
@@ -24,6 +28,8 @@ export async function getEvents() {
 
   return await response.json();
 }
+
+// Upload log file
 export async function uploadFile(file) {
   const formData = new FormData();
   formData.append("file", file);
@@ -41,6 +47,8 @@ export async function uploadFile(file) {
 
   return data;
 }
+
+// Get dashboard statistics
 export async function getStats() {
   const response = await fetch(`${API_BASE_URL}/api/stats`);
 
@@ -50,6 +58,8 @@ export async function getStats() {
 
   return await response.json();
 }
+
+// Get integrity verification results
 export async function getIntegrityResults() {
   const response = await fetch(`${API_BASE_URL}/api/integrity`);
 
@@ -59,6 +69,8 @@ export async function getIntegrityResults() {
 
   return await response.json();
 }
+
+// Get upload history
 export async function getUploadHistory() {
   const response = await fetch(`${API_BASE_URL}/api/history`);
 
@@ -67,4 +79,22 @@ export async function getUploadHistory() {
   }
 
   return await response.json();
+}
+
+// Reset demo database
+export async function resetDemoDatabase() {
+  const response = await fetch(
+    `${API_BASE_URL}/api/history/reset-demo-database`,
+    {
+      method: "POST",
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.detail || "Failed to reset demo database");
+  }
+
+  return data;
 }

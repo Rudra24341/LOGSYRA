@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import {
+  API_BASE_URL,
   checkBackendHealth,
   getEvents,
   getStats,
   uploadFile,
   getIntegrityResults,
-  getUploadHistory
+  getUploadHistory,
+  resetDemoDatabase
 } from "./api";
 
 import {
@@ -394,21 +396,11 @@ function App() {
       setResetLoading(true);
       setResetMessage("");
 
-      const response = await fetch(
-        `${API_BASE_URL}/api/history/reset-demo-database`,
-        { method: "POST" }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.detail || "Database reset failed."
-        );
-      }
+      await resetDemoDatabase();
 
       setUploadHistory([]);
       setEvents([]);
+
       setStats({
         total_uploaded_files: 0,
         processed_records: 0,
